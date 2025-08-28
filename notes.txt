@@ -1,0 +1,22 @@
+
+Agentic Design Patterns
+
+	- Two-agent reflection
+
+		An LLM takes our prompt and generates a response. Instead of directly providing the response to user, we use an internal LLM, completely invisible to the end-user, which is fine-tuned for critiquing the base LLM responses. The critique is sent back to the base LLM with instructions on how to modify the response. The LLM then modifies the response and returns the response to end-user.
+
+		We can repeat the back-and-forth with critique-LLM and base-LLM multiple times depending on our use-case
+
+	- Nested chats
+
+		We can extend the two-agent-reflection process to multiple critique LLM's which check dedicated aspects of the response:
+
+		- SEO reviewer
+		- Legal reviewer
+		- Ethics reviewer
+		- Meta reviewer (i.e. summarizes the above reviewers)
+
+		These agents talk among themselves depending on your architecture and then train the base LLM
+
+		This is similar to how the work gets done in enterprises through humans
+
